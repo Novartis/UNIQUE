@@ -373,7 +373,7 @@ def decreasing_coefficient(decreasing_bins: pd.DataFrame, perf_metric: str) -> f
     # Extract performance metric's values
     perf_values = decreasing_bins[perf_metric].to_numpy()
     # Count how many bins have lower values than the preceding one
-    count = np.where(perf_values[1:] < perf_values[:-1])[0].sum()
+    count = np.count_nonzero(perf_values[1:] < perf_values[:-1])
     # Return decreasing "coefficient"
     return count / (len(perf_values) - 1)
 
@@ -383,7 +383,7 @@ def increasing_coefficient(increasing_bins: pd.DataFrame, perf_metric: str) -> f
     # Extract performance metric's values
     perf_values = increasing_bins[perf_metric].to_numpy()
     # Count how many bins have higher values than the preceding one
-    count = np.where(perf_values[1:] < perf_values[:-1])[0].sum()
+    count = np.count_nonzero(perf_values[1:] > perf_values[:-1])
     # Return increasing "coefficient"
     return count / (len(perf_values) - 1)
 
